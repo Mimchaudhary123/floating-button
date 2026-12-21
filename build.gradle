@@ -18,3 +18,7 @@ android {
     }
     kotlinOptions { jvmTarget = '17' }
 }
+
+// put the icon where Android expects it
+file('src/main/res/drawable').mkdirs()
+file('src/main/res/drawable/ic_launcher.xml').text = file('icon.xml').text
