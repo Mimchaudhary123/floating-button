@@ -87,7 +87,7 @@ class FloatingService : AccessibilityService() {
                     downY = e.rawY
                     moved = false
                     shot = false
-                    handler.postDelayed(longPress, prefs.getInt("hold", 3) * 1000L)
+                    handler.postDelayed(longPress, prefs.getInt("hold", 1) * 1000L)
                 }
                 MotionEvent.ACTION_MOVE -> {
                     val dx = e.rawX - downX
@@ -103,7 +103,15 @@ class FloatingService : AccessibilityService() {
                 MotionEvent.ACTION_UP -> {
                     handler.removeCallbacks(longPress)
                     if (moved) prefs.edit().putInt("x", params.x).putInt("y", params.y).apply()
-                    else if (!shot) volumeDown()
+                    else if (!shot) {
+                        val held = e.eventTime - e.downTime
+                        if (held >= prefs.getInt("hold", 1) * 1000L) {
+                            takeShot(view)
+                        } else {
+                            volumeDown()
+                            if (held > 600) toast("Held ${held / 1000f} sec, too short for screenshot")
+                        }
+                    }
                 }
                 MotionEvent.ACTION_CANCEL -> handler.removeCallbacks(longPress)
             }

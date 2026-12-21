@@ -43,10 +43,10 @@ class MainActivity : Activity() {
             page.addView(bar)
         }
 
-        page.addView(label("Tap = volume down\nHold = screenshot\nDrag = move"))
+        page.addView(label("Tap = volume down\nHold = screenshot\nDrag = move\nVersion 3"))
         slider("Visibility (lower = more transparent)", "alpha", 15, 100, 80, "%")
         slider("Button size", "size", 40, 90, 56, "")
-        slider("Hold time for screenshot", "hold", 1, 4, 3, " sec")
+        slider("Hold time for screenshot", "hold", 1, 4, 1, " sec")
 
         val open = Button(this)
         open.text = "Open Accessibility settings"
